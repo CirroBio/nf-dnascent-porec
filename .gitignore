@@ -1,0 +1,5 @@
+.nextflow*
+work/
+results/
+test-results/
+__pycache__/
