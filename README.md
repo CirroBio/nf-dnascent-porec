@@ -125,8 +125,9 @@ CI runs both on every push and pull request.
 ## Related
 
 [salk-airc/cirro-apps](https://github.com/salk-airc/cirro-apps/tree/main/pipelines/dnascent-porec)
-has a pipeline with the same steps for the Salk's Manticore cluster. It runs one sample per job and
-calls the lab's own splitting script.
+has a pipeline with the same steps for the Salk's Manticore cluster and Cirro. It runs one sample per
+job and splits reads with its own `scripts/split_reads.py`, or with the lab's script if given one.
+Its splitter passes reads without the motif through unchanged and drops the move table from pieces.
 
 ## Citation
 
