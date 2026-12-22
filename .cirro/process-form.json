@@ -1,0 +1,141 @@
+{
+  "ui": {},
+  "form": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "object",
+        "title": "Input",
+        "properties": {
+          "pod5_dir": {
+            "type": "string",
+            "title": "POD5 folder",
+            "format": "directory-path",
+            "description": "Folder with one subfolder of .pod5 files per sample. Each subfolder's name is used as the sample name."
+          },
+          "samples": {
+            "type": "string",
+            "title": "Samples to run",
+            "pattern": "^[A-Za-z0-9_.-]+(,[A-Za-z0-9_.-]+)*$",
+            "description": "Comma-separated subfolder names, for example AP160,AP161. Leave empty to run every subfolder."
+          }
+        },
+        "required": [
+          "pod5_dir"
+        ]
+      },
+      "basecalling": {
+        "type": "object",
+        "title": "Basecalling",
+        "properties": {
+          "dorado_model": {
+            "type": "string",
+            "title": "Dorado model",
+            "enum": [
+              "fast",
+              "hac",
+              "sup"
+            ],
+            "enumNames": [
+              "Fast",
+              "High accuracy (hac)",
+              "Super accuracy (sup)"
+            ],
+            "default": "hac",
+            "description": "More accurate models take longer. Dorado picks the newest model of this kind that fits the POD5 files."
+          }
+        },
+        "required": [
+          "dorado_model"
+        ]
+      },
+      "splitting": {
+        "type": "object",
+        "title": "Read splitting",
+        "properties": {
+          "split_motif": {
+            "type": "string",
+            "title": "Restriction site",
+            "pattern": "^[ACGTacgt]+$",
+            "default": "CATG",
+            "description": "The restriction enzyme's site, for example CATG for NlaIII or GATC for DpnII."
+          },
+          "split_point": {
+            "type": "string",
+            "title": "Cut",
+            "enum": [
+              "after",
+              "before"
+            ],
+            "enumNames": [
+              "After the site",
+              "Before the site"
+            ],
+            "default": "after",
+            "description": "Which side of the site to cut on. NlaIII cuts after CATG, DpnII before GATC."
+          },
+          "min_fragment_length": {
+            "type": "integer",
+            "title": "Minimum piece length (bp)",
+            "default": 20,
+            "minimum": 1,
+            "description": "Split pieces shorter than this are dropped."
+          }
+        },
+        "required": [
+          "split_motif",
+          "split_point",
+          "min_fragment_length"
+        ]
+      },
+      "alignment": {
+        "type": "object",
+        "title": "Alignment",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "title": "Reference genome (FASTA)",
+            "format": "file-path",
+            "pattern": "\\.(fa|fasta|fna)$",
+            "description": "The genome to align to (FASTA, not gzipped)."
+          },
+          "regions_bed": {
+            "type": "string",
+            "title": "Regions to keep (BED)",
+            "format": "file-path",
+            "pattern": "\\.bed$",
+            "description": "Alignments outside these regions are dropped, for example to remove decoy contigs. Contig names must match the reference."
+          },
+          "min_mapq": {
+            "type": "integer",
+            "title": "Minimum mapping quality",
+            "default": 30,
+            "minimum": 0,
+            "description": "Used both to filter alignments and by DNAscent detect (-q)."
+          }
+        },
+        "required": [
+          "reference",
+          "regions_bed",
+          "min_mapq"
+        ]
+      },
+      "detection": {
+        "type": "object",
+        "title": "BrdU and EdU detection",
+        "properties": {
+          "min_read_length": {
+            "type": "integer",
+            "title": "Minimum aligned length (bp)",
+            "default": 100,
+            "minimum": 100,
+            "description": "DNAscent detect skips reads with fewer aligned bases (-l, at least 100)."
+          }
+        },
+        "required": [
+          "min_read_length"
+        ]
+      }
+    }
+  }
+}
